@@ -45,6 +45,23 @@ body {
     opacity 1.8s,
     transform 9s linear;
 }
+.line {
+  position: absolute;
+  inset: calc(50% + min(10vw, 17vh)) 0 auto;
+  margin: 0;
+  text-align: center;
+  font: 400 clamp(20px, 3vw, 40px) / 1.2 Marcellus, serif;
+  letter-spacing: 0.06em;
+  color: #f0e4cc;
+  text-shadow: 0 0 0.5em #000, 0 0 0.2em #000;
+  opacity: 0;
+  transition: opacity 1.2s;
+  pointer-events: none;
+}
+.line.show {
+  opacity: 1;
+  transition: opacity 1.8s 1s;
+}
 .sound {
   position: absolute;
   right: max(14px, env(safe-area-inset-right));

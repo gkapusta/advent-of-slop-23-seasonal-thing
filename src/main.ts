@@ -14,9 +14,11 @@ if (app === null) throw new Error('Missing #app in index.html');
 app.innerHTML = `
 <canvas id="film"></canvas>
 <h1 class="title show">IT KNOWS</h1>
+<p class="line show">Don’t fall asleep.</p>
 <button type="button" class="sound" aria-label="Sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="waves" d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="cross" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>`;
 const canvas = app.querySelector<HTMLCanvasElement>('#film')!;
 const title = app.querySelector<HTMLElement>('.title')!;
+const line = app.querySelector<HTMLElement>('.line')!;
 const soundKey = app.querySelector<HTMLButtonElement>('.sound')!;
 
 const V = (x: number, y: number, z: number): THREE.Vector3 => new THREE.Vector3(x, y, z);
@@ -466,6 +468,8 @@ function step(dt: number): void {
   if (!document.hidden) idle += dt;
 
   if (opening > 4.6) title.classList.remove('show');
+  // The line stays until the room is in view.
+  if (opening > 8) line.classList.remove('show');
   const u = film.u;
   let lid = 0;
   let lights = 1;
@@ -525,6 +529,7 @@ function step(dt: number): void {
         opening = 0;
         black = 0;
         title.classList.add('show');
+        line.classList.add('show');
       } else {
         progress = shot + 1;
         cut(shot === 0 ? 1 : progress);
@@ -666,7 +671,7 @@ Object.assign(window, {
       held = true;
       opening = 20;
       nod = 0;
-      title.style.display = 'none';
+      title.style.display = line.style.display = 'none';
       if (n < 0) {
         mode = 'awake';
         shot = -1;
